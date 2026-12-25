@@ -46,7 +46,7 @@ class Transaction:
     id: str
     sync_batch: int
     date: str
-    account: str 
+    account: Account # since we only have two accounts, we can use a literal type
     merchant: str
     memo: str
     amount: Decimal

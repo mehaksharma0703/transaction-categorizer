@@ -6,7 +6,7 @@ Stories 2 and 3 are out of scope.
 
 from __future__ import annotations
 
-from transaction_categorizer.models import LedgerLine Transaction
+from transaction_categorizer.models import LedgerLine, LedgerType, Transaction
 
 
 def keep_latest_sync(transactions: list[Transaction]) -> list[Transaction]:
@@ -39,7 +39,7 @@ def is_transfer(transaction: Transaction) -> bool:
     raise NotImplementedError
 
 
-def classify_type(transaction: Transaction) -> str:
+def classify_type(transaction: Transaction) -> LedgerType:
     """Return purchase, refund, deposit, or transfer for one transaction.
 
     A transfer is own-account movement. A negative amount on the card
