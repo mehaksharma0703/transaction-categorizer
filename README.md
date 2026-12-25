@@ -4,14 +4,23 @@ Ingest `transactions.csv` and write categorized ledger lines. Stories 2 and 3 ar
 
 ## How to run
 
+Extract the zip, open a terminal in the `transaction-categorizer` folder, and run one command:
+
+```bash
+python categorize.py
+```
+
+That reads `transactions.csv` and `merchants.csv`, then writes `ledger_lines.csv`. No `PYTHONPATH` setup is required.
+
+### Tests
+
+Tests are optional for running the categorizer. If `pytest` is not installed:
+
 ```bash
 python -m pip install -r requirements.txt
-set PYTHONPATH=src
-python -m transaction_categorizer transactions.csv -o ledger_lines.csv --merchants merchants.csv
 python -m pytest
 ```
 
-On PowerShell, set the path with `$env:PYTHONPATH = "src"`.
 
 Merchant prefixes live in `merchants.csv`, not in Python source, so the catalog can grow without editing `models.py`. Matching is still case-insensitive `startswith`.
 
