@@ -5,7 +5,11 @@ from __future__ import annotations
 import argparse
 from pathlib import Path
 
-from transaction_categorizer.io import read_transactions, write_ledger_lines
+from transaction_categorizer.io import (
+    load_merchant_categories,
+    read_transactions,
+    write_ledger_lines,
+)
 from transaction_categorizer.pipeline import process_feed
 
 
@@ -26,6 +30,11 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         default="ledger_lines.csv",
         help="Path to write ledger lines (default: ledger_lines.csv)",
     )
+    parser.add_argument(
+        "--merchants",
+        default="merchants.csv",
+        help="Path to the merchant category CSV (default: merchants.csv)",
+    )
     return parser.parse_args(argv)
 
 
@@ -33,6 +42,7 @@ def main(argv: list[str] | None = None) -> int:
     """Read the feed, produce ledger lines, and write the output CSV."""
     args = parse_args(argv)
     transactions = read_transactions(Path(args.input))
-    lines = process_feed(transactions)
+    merchant_categories = load_merchant_categories(Path(args.merchants))
+    lines = process_feed(transactions, merchant_categories)
     write_ledger_lines(Path(args.output), lines)
     return 0

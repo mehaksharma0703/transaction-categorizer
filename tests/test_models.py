@@ -1,14 +1,17 @@
-"""Tests for Story 1 data models. Business-rule tests stay skipped."""
+"""Tests for Story 1 data models."""
 
 from decimal import Decimal
+from pathlib import Path
 
+from transaction_categorizer.io import load_merchant_categories
 from transaction_categorizer.models import (
-    MERCHANT_CATEGORIES,
     TRANSFER_CATEGORY,
     UNCATEGORIZED,
     LedgerLine,
     Transaction,
 )
+
+ROOT = Path(__file__).resolve().parents[1]
 
 
 def test_transaction_holds_decimal_amount() -> None:
@@ -40,7 +43,8 @@ def test_ledger_line_fields() -> None:
 
 
 def test_merchant_list_includes_story_categories() -> None:
-    names = [name for name, _category in MERCHANT_CATEGORIES]
+    categories = load_merchant_categories(ROOT / "merchants.csv")
+    names = [name for name, _category in categories]
     assert "SYSCO" in names
     assert "TOAST PAYOUT" in names
     assert UNCATEGORIZED == "Uncategorized"
